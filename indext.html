@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HimuTube Clone</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <button class="menu-icon" aria-label="Toggle menu" type="button"><span class="material-icons">menu</span></button>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" class="logo" alt="HimuTube" loading="eager" id="logo-home">
+  </div>
+  
+  <div class="header-center">
+    <div class="search-container">
+      <input type="text" placeholder="Search" class="search-input" aria-label="Search HimuTube">
+      <button class="search-button" aria-label="Search" type="button"><span class="material-icons">search</span></button>
+    </div>
+    <button class="voice-search" aria-label="Voice search" type="button"><span class="material-icons">mic</span></button>
+  </div>
+
+  <div class="header-right">
+    <button class="icon-button" aria-label="Create" type="button"><span class="material-icons">video_call</span></button>
+    <button class="icon-button" aria-label="Notifications" type="button"><span class="material-icons">notifications</span></button>
+    <button class="icon-button profile" aria-label="Account" type="button"><span class="material-icons">account_circle</span></button>
+  </div>
+</header>
+
+<!-- SIDEBAR NAVIGATION -->
+<aside class="sidebar-nav">
+  <nav class="nav-menu">
+    <a href="#" class="nav-item active">
+      <span class="material-icons">home</span>
+      <span>Home</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">explore</span>
+      <span>Explore</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">subscriptions</span>
+      <span>Subscriptions</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">library_music</span>
+      <span>Library</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">history</span>
+      <span>History</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">video_library</span>
+      <span>Your videos</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">watch_later</span>
+      <span>Watch later</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">thumb_up</span>
+      <span>Liked videos</span>
+    </a>
+  </nav>
+
+  <div class="nav-divider"></div>
+
+  <div class="subscriptions-section">
+    <h3 class="subscriptions-title">SUBSCRIPTIONS</h3>
+    <a href="#" class="nav-item">
+      <div class="channel-icon">C</div>
+      <span>Creative Studios</span>
+    </a>
+    <a href="#" class="nav-item">
+      <div class="channel-icon">T</div>
+      <span>Tech Reviews</span>
+    </a>
+    <a href="#" class="nav-item">
+      <div class="channel-icon">N</div>
+      <span>Nature Channel</span>
+    </a>
+  </div>
+
+  <div class="nav-divider"></div>
+
+  <div class="more-section">
+    <h3 class="subscriptions-title">MORE FROM HIMUTUBE</h3>
+    <a href="#" class="nav-item">
+      <span class="material-icons">ondemand_video</span>
+      <span>HimuTube Premium</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">music_note</span>
+      <span>Music</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">sports_esports</span>
+      <span>Gaming</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-icons">emoji_events</span>
+      <span>Sports</span>
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <div class="main-content">
+    <!-- VIDEO WATCH PAGE (Hidden by default) -->
+    <div class="video-watch-page" style="display: none;">
+      <div class="video-player-wrapper">
+        <div class="video-container">
+          <video controls id="main-video-player">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        
+        <!-- VIDEO INFO -->
+        <div class="video-info">
+          <h1 class="video-title" id="watch-video-title">Video Title</h1>
+          
+          <div class="video-meta">
+            <div class="video-stats" id="watch-video-stats">
+              <span class="views">0 views</span>
+              <span class="dot">•</span>
+              <span class="date">Just now</span>
+            </div>
+            
+            <div class="video-actions">
+              <button class="action-btn" id="like-btn">
+                <span class="material-icons">thumb_up</span>
+                <span>0</span>
+              </button>
+              <button class="action-btn">
+                <span class="material-icons">thumb_down</span>
+                <span>Dislike</span>
+              </button>
+              <button class="action-btn">
+                <span class="material-icons">share</span>
+                <span>Share</span>
+              </button>
+              <button class="action-btn">
+                <span class="material-icons">save</span>
+                <span>Save</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHANNEL INFO -->
+        <div class="channel-section">
+          <div class="channel-info">
+            <div class="channel-avatar" id="watch-channel-avatar">C</div>
+            <div class="channel-details">
+              <h3 class="channel-name" id="watch-channel-name">Channel Name</h3>
+              <p class="subscribers" id="watch-channel-subs">0 subscribers</p>
+            </div>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+          </div>
+          
+          <div class="video-description" id="watch-video-description">
+            <p>Video description will appear here...</p>
+            <button class="show-more">Show more</button>
+          </div>
+        </div>
+
+        <!-- COMMENTS SECTION -->
+        <div class="comments-section">
+          <h3 class="comments-header">
+            <span id="comment-count">0 Comments</span>
+            <button class="sort-btn">
+              <span class="material-icons">sort</span>
+              Sort by
+            </button>
+          </h3>
+          
+          <div class="comment-form">
+            <div class="comment-avatar">U</div>
+            <input type="text" placeholder="Add a comment..." class="comment-input">
+          </div>
+
+          <div class="comments-list" id="comments-list">
+            <!-- Comments will be populated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RECOMMENDED VIDEOS SIDEBAR -->
+      <aside class="sidebar-recommended">
+        <div class="recommended-videos" id="recommended-videos">
+          <!-- Recommended videos will be populated here -->
+        </div>
+      </aside>
+    </div>
+
+    <!-- VIDEO GRID - HOME PAGE -->
+    <div class="videos-grid" id="home-videos-grid">
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Nature Video" loading="lazy">
+          <span class="duration">10:25</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">NC</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Beautiful Nature Documentary - Wild Animals in Their Habitat</h4>
+            <p class="channel-name-card">Nature Channel</p>
+            <p class="video-stats">500K views • 2 weeks ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1522199710521-72d69614c702" alt="Tech Review" loading="lazy">
+          <span class="duration">15:42</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">TR</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Latest Tech Review 2024 - New Gadgets Unveiled</h4>
+            <p class="channel-name-card">Tech Reviews</p>
+            <p class="video-stats">800K views • 1 week ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Programming" loading="lazy">
+          <span class="duration">22:15</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">CA</div>
+          <div class="video-details">
+            <h4 class="video-title-card">JavaScript Tutorial for Beginners - Complete Course</h4>
+            <p class="channel-name-card">Code Academy</p>
+            <p class="video-stats">1.2M views • 3 days ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Web Design" loading="lazy">
+          <span class="duration">8:30</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">DP</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Modern Web Design Trends 2024 - UI/UX Guide</h4>
+            <p class="channel-name-card">Design Pro</p>
+            <p class="video-stats">900K views • 5 days ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b" alt="Cooking" loading="lazy">
+          <span class="duration">12:45</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">CK</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Delicious Pasta Recipe - Italian Cooking Tutorial</h4>
+            <p class="channel-name-card">Chef's Kitchen</p>
+            <p class="video-stats">650K views • 1 week ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944" alt="Music" loading="lazy">
+          <span class="duration">4:20</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">MV</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Relaxing Music Mix - Study & Focus Playlist</h4>
+            <p class="channel-name-card">Music Vibes</p>
+            <p class="video-stats">1.5M views • 4 days ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="Gaming" loading="lazy">
+          <span class="duration">18:30</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">GP</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Best Gaming Setup 2024 - Ultimate Guide</h4>
+            <p class="channel-name-card">Gaming Pro</p>
+            <p class="video-stats">2.1M views • 1 day ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb" alt="Photography" loading="lazy">
+          <span class="duration">14:15</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">PH</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Photography Tips for Beginners - Camera Settings</h4>
+            <p class="channel-name-card">Photo Hub</p>
+            <p class="video-stats">750K views • 6 days ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0" alt="Business" loading="lazy">
+          <span class="duration">20:00</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">BS</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Business Strategy Tips - Start Your Startup</h4>
+            <p class="channel-name-card">Business School</p>
+            <p class="video-stats">950K views • 3 days ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f" alt="Travel" loading="lazy">
+          <span class="duration">12:30</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">TW</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Top Travel Destinations 2024 - Must Visit Places</h4>
+            <p class="channel-name-card">Travel World</p>
+            <p class="video-stats">1.8M views • 2 days ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48" alt="Fitness" loading="lazy">
+          <span class="duration">25:45</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">FT</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Full Body Workout at Home - No Equipment Needed</h4>
+            <p class="channel-name-card">Fitness Today</p>
+            <p class="video-stats">1.3M views • 5 days ago</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card-grid">
+        <div class="thumbnail">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Education" loading="lazy">
+          <span class="duration">30:00</span>
+        </div>
+        <div class="video-info-card">
+          <div class="channel-avatar-small">ED</div>
+          <div class="video-details">
+            <h4 class="video-title-card">Learn Python in 30 Minutes - Crash Course</h4>
+            <p class="channel-name-card">Edu Channel</p>
+            <p class="video-stats">2.5M views • 1 week ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
